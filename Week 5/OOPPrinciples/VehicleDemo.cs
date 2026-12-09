@@ -42,4 +42,36 @@ namespace OOPPrinciples.VehicleDemo
             Console.WriteLine($"Type: Motorcycle, Fairing: {HasFairing}");
         }
     }
+
+    public class VehicleShowroom
+    {
+        private List<Vehicle> vehicles = new List<Vehicle>();
+
+        public void AddVehicle(Vehicle vehicle)
+        {
+            vehicles.Add(vehicle);
+            Console.WriteLine($"Added: {vehicle.Brand}");
+        }
+
+        public void RemoveVehicle(Vehicle vehicle)
+        {
+            if (vehicles.Remove(vehicle))
+            {
+                Console.WriteLine($"Removed: {vehicle.Brand}");
+            }
+            else
+            {
+                Console.WriteLine($"Vehicle not found: {vehicle.Brand}");
+            }
+        }
+
+        public void ShowAllVehicles()
+        {
+            Console.WriteLine("--- All vehicles ---");
+            foreach (Vehicle vehicle in vehicles)
+            {
+                vehicle.DisplayInfo();
+            }
+        }
+    }
 }

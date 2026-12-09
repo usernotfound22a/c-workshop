@@ -40,6 +40,16 @@
             motorcycle.Stop();
             Console.WriteLine();
 
+            // Vehicle showroom — same pattern as ElectronicsStore
+            VehicleShowroom showroom = new VehicleShowroom();
+            showroom.AddVehicle(car);
+            showroom.AddVehicle(motorcycle);
+            showroom.ShowAllVehicles();
+
+            showroom.RemoveVehicle(motorcycle);
+            showroom.ShowAllVehicles();
+            Console.WriteLine();
+
             // ---- Task 3: Polymorphism (Printer overloading) ----
             Printer printer = new Printer();
             printer.Print("Hello from Print(string)");
@@ -72,19 +82,6 @@
             abstractBike.StartEngine();
             abstractBike.StopEngine();
             Console.WriteLine();
-
-            // ---- Task 5: OOP combined (ElectronicDevice / ElectronicsStore) ----
-            ElectronicsStore store = new ElectronicsStore();
-
-            Laptop laptop = new Laptop("Dell", 999.99);
-            Smartphone phone = new Smartphone("Samsung", 699.50);
-
-            store.AddDevice(laptop);
-            store.AddDevice(phone);
-            store.ShowAllDeviceDetails();
-
-            store.RemoveDevice(phone);
-            store.ShowAllDeviceDetails();
         }
     }
 }
